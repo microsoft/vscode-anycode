@@ -39,6 +39,11 @@ jobs:
         run: npx playwright install chromium --with-deps
         working-directory: anycode/server
 
+      # Older tree-sitter native bindings used by the grammar packages do not support Node 24.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
       - name: Test anycode-c-sharp
         run: npm install && npm test
         working-directory: anycode-c-sharp
